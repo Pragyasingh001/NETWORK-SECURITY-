@@ -1,0 +1,66 @@
+--- KEY GENERATION ---
+
+INPUT :  n = 301
+OUTPUT : n: 301, p: 7, q: 43, phi: 252
+        Public Key: (5, 301) | Private Key: (101, 301)
+
+INPUT :  n = 391
+OUTPUT : n: 391, p: 17, q: 23, phi: 352
+        Public Key: (3, 391) | Private Key: (235, 391)
+
+INPUT :  n = 437
+OUTPUT : n: 437, p: 19, q: 23, phi: 396
+        Public Key: (5, 437) | Private Key: (317, 437)
+
+
+--- CONNECTION ESTABLISHMENT ---
+
+INPUT :  Client A requests Client B's Public Key from PKDA
+OUTPUT : Message to PKDA: A|B||[timestamp]
+        Decrypted message: (5, 437)@@A|B||[timestamp]
+        PU obtained: (5, 437)
+
+INPUT :  Client A sends connection nonce to Client B
+OUTPUT : A sending message: A|[nonce1]
+        A sent encrypted message: [array]
+        B received message after decryption: A|[nonce1]
+
+INPUT :  Client B requests Client A's Public Key from PKDA
+OUTPUT : Message to PKDA: B|A||[timestamp]
+        Decrypted message: (3, 391)@@B|A||[timestamp]
+        PU obtained: (3, 391)
+
+INPUT :  Client B sends return nonces to Client A
+OUTPUT : B sent encrypted message: [array]
+        A received message after decryption: [nonce1]|[nonce2]
+
+INPUT :  Client A confirms connection with Client B
+OUTPUT : A sent encrypted message: [array]
+        B received message after decryption: [nonce2]
+
+
+--- MESSAGE EXCHANGE ---
+
+INPUT :  Client A sends message: 'Hi1'
+OUTPUT : A sent encrypted message: [59, 326, 197]
+        B received message after decryption: Hi1
+
+INPUT :  Client B sends message: 'Got-it1'
+OUTPUT : B sent encrypted message: [146, 304, 24, 22, 265, 24, 349]
+        A received message after decryption: Got-it1
+
+INPUT :  Client A sends message: 'Hi2'
+OUTPUT : A sent encrypted message: [59, 326, 426]
+        B received message after decryption: Hi2
+
+INPUT :  Client B sends message: 'Got-it2'
+OUTPUT : B sent encrypted message: [146, 304, 24, 22, 265, 24, 271]
+        A received message after decryption: Got-it2
+
+INPUT :  Client A sends message: 'Hi3'
+OUTPUT : A sent encrypted message: [59, 326, 204]
+        B received message after decryption: Hi3
+
+INPUT :  Client B sends message: 'Got-it3'
+OUTPUT : B sent encrypted message: [146, 304, 24, 22, 265, 24, 102]
+        A received message after decryption: Got-it3
